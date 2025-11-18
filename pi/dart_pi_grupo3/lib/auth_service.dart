@@ -1,0 +1,24 @@
+import 'dart:convert';
+import 'package:http/http.dart' as http;
+
+class AuthService
+{
+  final String apiKey = "AIzaSyCSX1phxGIN8AePteULZjeJv65VQuEESSI"; 
+  Future<String?> autenticarAnonimamente() async
+  {
+    final url = Uri.parse('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=$apiKey');
+
+    final response = await http.post(url, body: jsonEncode({}));
+
+    if(response.statusCode == 200)
+    {
+      final data = jsonDecode(response.body);
+      return data['idToken'];
+    }
+    else
+    {
+      print('erro na autenticação: ${response.statusCode}');
+      return null;
+    }
+  }
+}
